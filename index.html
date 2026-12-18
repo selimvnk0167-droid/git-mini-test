@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Git Mini Test — 20 вопросов</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #f4f6fb;
+      color: #1f2937;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 32px 16px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 680px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      padding: 24px;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: #6b7280;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .question {
+      margin-bottom: 18px;
+      padding: 14px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+    }
+
+    .question p {
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 15px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    input[type="radio"] {
+      margin-top: 3px;
+    }
+
+    button {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      background: #2563eb;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    .result {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 12px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      font-size: 15px;
+      display: none;
+    }
+
+    .result.show {
+      display: block;
+    }
+
+    .best {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Git Mini Test</h1>
+    <p class="subtitle">20 вопросов по базовым командам Git для подготовки к собеседованию</p>
+
+    <form id="quizForm"></form>
+
+    <button id="checkBtn" type="button">Проверить результат</button>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "git_mini_test_20_best_v1";
+
+    const questions = [
+      {
+        q: "Как создать новый Git-репозиторий в текущей папке?",
+        options: ["git clone", "git init", "git start", "git new"],
+        correct: 1
+      },
+      {
+        q: "Какая команда показывает состояние файлов?",
+        options: ["git log", "git status", "git diff", "git show"],
+        correct: 1
+      },
+      {
+        q: "Как добавить файл в область подготовленных изменений (staging)?",
+        options: ["git commit file", "git add file", "git push file", "git save file"],
+        correct: 1
+      },
+      {
+        q: "Что делает команда git commit -m \"текст\"?",
+        options: [
+          "Отправляет изменения на сервер",
+          "Создаёт коммит с сообщением",
+          "Удаляет последний коммит",
+          "Скачивает изменения"
+        ],
+        correct: 1
+      },
+      {
+        q: "Чем отличается git fetch от git pull?",
+        options: [
+          "fetch скачивает изменения, но не сливает их; pull = fetch + merge",
+          "Это одно и то же",
+          "pull только скачивает, fetch сливает",
+          "fetch работает только с GitHub"
+        ],
+        correct: 0
+      },
+      {
+        q: "Как создать новую ветку и сразу перейти в неё?",
+        options: [
+          "git branch new-feature",
+          "git checkout -b new-feature",
+          "git merge new-feature",
+          "git switch new-feature"
+        ],
+        correct: 1
+      },
+      {
+        q: "Что такое конфликт слияния?",
+        options: [
+          "Ошибка сети при push",
+          "Ситуация, когда две ветки изменили одни и те же строки файла",
+          "Удаление ветки",
+          "Забыли сделать commit"
+        ],
+        correct: 1
+      },
+      {
+        q: "Как безопасно отменить уже отправленный коммит, не переписывая историю?",
+        options: ["git reset --hard HEAD~1", "git revert HEAD", "git delete HEAD", "git undo"],
+        correct: 1
+      },
+      {
+        q: "Что делает git clone?",
+        options: [
+          "Создаёт пустой репозиторий",
+          "Копирует удалённый репозиторий на компьютер",
+          "Удаляет репозиторий",
+          "Показывает список веток"
+        ],
+        correct: 1
+      },
+      {
+        q: "Зачем нужен файл .gitignore?",
+        options: [
+          "Чтобы указать файлы, которые Git должен игнорировать",
+          "Чтобы ускорить push",
+          "Чтобы хранить пароли",
+          "Чтобы удалить историю коммитов"
+        ],
+        correct: 0
+      },
+      {
+        q: "Какая команда показывает историю коммитов?",
+        options: ["git history", "git log", "git status", "git commits"],
+        correct: 1
+      },
+      {
+        q: "Что делает git branch (без аргументов)?",
+        options: [
+          "Создаёт новую ветку",
+          "Показывает список локальных веток",
+          "Удаляет текущую ветку",
+          "Переключает ветку"
+        ],
+        correct: 1
+      },
+      {
+        q: "Как переключиться на существующую ветку main?",
+        options: ["git checkout main", "git merge main", "git branch main", "git push main"],
+        correct: 0
+      },
+      {
+        q: "Что делает git push?",
+        options: [
+          "Скачивает изменения с удалённого репозитория",
+          "Отправляет локальные коммиты в удалённый репозиторий",
+          "Создаёт новый коммит",
+          "Удаляет ветку"
+        ],
+        correct: 1
+      },
+      {
+        q: "Что делает git pull?",
+        options: [
+          "Скачивает изменения и сливает их с текущей веткой",
+          "Только отправляет изменения",
+          "Создаёт новую ветку",
+          "Показывает статус"
+        ],
+        correct: 0
+      },
+      {
+        q: "Как отменить изменения в файле до коммита?",
+        options: [
+          "git restore <file>",
+          "git delete <file>",
+          "git push <file>",
+          "git commit <file>"
+        ],
+        correct: 0
+      },
+      {
+        q: "Что такое HEAD в Git?",
+        options: [
+          "Указатель на текущий коммит/ветку",
+          "Название удалённого репозитория",
+          "Файл с паролями",
+          "Команда для слияния"
+        ],
+        correct: 0
+      },
+      {
+        q: "Какая команда покажет различия между рабочей директорией и индексом?",
+        options: ["git status", "git diff", "git log", "git show"],
+        correct: 1
+      },
+      {
+        q: "Что делает git merge feature?",
+        options: [
+          "Создаёт ветку feature",
+          "Сливает ветку feature в текущую ветку",
+          "Удаляет ветку feature",
+          "Отправляет ветку на сервер"
+        ],
+        correct: 1
+      },
+      {
+        q: "Можно ли восстановить удалённую ветку, если она уже была отправлена на сервер?",
+        options: [
+          "Нет, она удаляется навсегда",
+          "Да, если знать её последний коммит/ссылку, можно восстановить",
+          "Только через переустановку Git",
+          "Только если ветка называлась main"
+        ],
+        correct: 1
+      }
+    ];
+
+    const form = document.getElementById("quizForm");
+    const checkBtn = document.getElementById("checkBtn");
+    const resultDiv = document.getElementById("result");
+
+    function renderQuestions() {
+      form.innerHTML = questions
+        .map((item, index) => {
+          const options = item.options
+            .map(
+              (opt, optIndex) => `
+                <label>
+                  <input type="radio" name="q${index}" value="${optIndex}" />
+                  <span>${opt}</span>
+                </label>
+              `
+            )
+            .join("");
+
+          return `
+            <div class="question">
+              <p>${index + 1}. ${item.q}</p>
+              ${options}
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function getBestScore() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? parseInt(raw, 10) : 0;
+      } catch (e) {
+        return 0;
+      }
+    }
+
+    function saveBestScore(score) {
+      try {
+        const best = getBestScore();
+        if (score > best) {
+          localStorage.setItem(STORAGE_KEY, String(score));
+        }
+      } catch (e) {}
+    }
+
+    function checkAnswers() {
+      let score = 0;
+
+      questions.forEach((item, index) => {
+        const chosen = document.querySelector(`input[name="q${index}"]:checked`);
+        if (chosen && Number(chosen.value) === item.correct) {
+          score++;
+        }
+      });
+
+      saveBestScore(score);
+
+      const percent = Math.round((score / questions.length) * 100);
+      const best = getBestScore();
+
+      let comment = "Можно повторить базовые команды ещё раз.";
+      if (percent === 100) comment = "Отлично! Ты уверенно знаешь базу Git.";
+      else if (percent >= 70) comment = "Хороший результат, но стоит повторить пару тем.";
+      else if (percent >= 40) comment = "Неплохо для старта, повтори ветки и откаты.";
+
+      resultDiv.innerHTML = `
+        <strong>Результат: ${score} из ${questions.length} (${percent}%)</strong><br>
+        ${comment}
+        <div class="best">Лучший результат: ${best} из ${questions.length}</div>
+      `;
+      resultDiv.classList.add("show");
+    }
+
+    checkBtn.addEventListener("click", checkAnswers);
+    renderQuestions();
+  </script>
+</body>
+</html>
